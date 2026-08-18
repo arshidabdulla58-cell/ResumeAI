@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CareerPilot AI</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     AUTH SCREEN
+========================================================= -->
+
+<div
+    id="authScreen"
+    class="auth-screen"
+>
+
+    <div class="auth-container">
+
+
+        <div class="auth-brand">
+
+            <div class="brand-icon">
+                🚀
+            </div>
+
+            <h1>
+                CareerPilot AI
+            </h1>
+
+            <p>
+                Your intelligent career companion
+            </p>
+
+        </div>
+
+
+        <!-- LOGIN -->
+
+        <div
+            id="loginBox"
+            class="auth-box active"
+        >
+
+            <h2>
+                Welcome back
+            </h2>
+
+            <p class="auth-subtitle">
+                Sign in to continue your career journey.
+            </p>
+
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="loginEmail">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="you@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="loginPassword"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="auth-options">
+
+                    <label class="checkbox-label">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                        >
+
+                        Remember me
+
+                    </label>
+
+
+                    <button
+                        type="button"
+                        id="forgotPassword"
+                        class="link-btn"
+                    >
+                        Forgot password?
+                    </button>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn full-btn"
+                >
+                    Sign In
+                </button>
+
+            </form>
+
+
+            <div class="auth-divider">
+                OR
+            </div>
+
+
+            <button
+                id="googleLoginBtn"
+                class="google-btn"
+            >
+                <span>G</span>
+                Continue with Google
+            </button>
+
+
+            <div class="auth-switch">
+
+                Don't have an account?
+
+                <button
+                    type="button"
+                    id="showSignup"
+                    class="link-btn"
+                >
+                    Create account
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SIGN UP -->
+
+        <div
+            id="signupBox"
+            class="auth-box"
+        >
+
+            <h2>
+                Create your account
+            </h2>
+
+            <p class="auth-subtitle">
+                Start building your career with CareerPilot AI.
+            </p>
+
+
+            <form id="signupForm">
+
+                <div class="form-group">
+
+                    <label for="signupName">
+                        Full name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="signupEmail">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="you@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="signupPassword">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create a password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="signupPassword"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <label class="checkbox-label terms-label">
+
+                    <input
+                        type="checkbox"
+                        id="acceptTerms"
+                        required
+                    >
+
+                    I agree to the terms and conditions.
+
+                </label>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn full-btn"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <div class="auth-switch">
+
+                Already have an account?
+
+                <button
+                    type="button"
+                    id="showLogin"
+                    class="link-btn"
+                >
+                    Sign in
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     APPLICATION
+========================================================= -->
+
+<div
+    id="app"
+    class="app hidden"
+>
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-brand">
+
+            <div class="brand-icon">
+                🚀
+            </div>
+
+            <div>
+
+                <strong>
+                    CareerPilot AI
+                </strong>
+
+                <span>
+                    AI Career Platform
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <div class="nav-section-label">
+                MAIN
+            </div>
+
+
+            <button
+                class="nav-item active"
+                data-page="dashboard"
+            >
+
+                <span class="nav-icon">
+                    🏠
+                </span>
+
+                Dashboard
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="careerAI"
+            >
+
+                <span class="nav-icon">
+                    🤖
+                </span>
+
+                Career AI
+
+            </button>
+
+
+            <div class="nav-section-label">
+                RESUME TOOLS
+            </div>
+
+
+            <button
+                class="nav-item"
+                data-page="resumeAnalyzer"
+            >
+
+                <span class="nav-icon">
+                    📄
+                </span>
+
+                Resume Analyzer
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="resumeBuilder"
+            >
+
+                <span class="nav-icon">
+                    ✨
+                </span>
+
+                ATS Resume Builder
+
+                <span class="nav-new">
+                    NEW
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="jobMatcher"
+            >
+
+                <span class="nav-icon">
+                    🎯
+                </span>
+
+                Job Matcher
+
+            </button>
+
+
+            <div class="nav-section-label">
+                CAREER
+            </div>
+
+
+            <button
+                class="nav-item"
+                data-page="interviewCoach"
+            >
+
+                <span class="nav-icon">
+                    🎤
+                </span>
+
+                Interview Coach
+
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <button
+                id="darkModeBtn"
+                class="sidebar-action"
+            >
+
+                <span>
+                    🌙
+                </span>
+
+                Dark Mode
+
+            </button>
+
+
+            <button
+                id="logoutBtn"
+                class="sidebar-action logout-action"
+            >
+
+                <span>
+                    🚪
+                </span>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+                <button
+                    id="mobileMenuBtn"
+                    class="mobile-menu-btn"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1 id="topbarTitle">
+                        Dashboard
+                    </h1>
+
+                    <p>
+                        Build a smarter career with AI.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-user">
+
+                <div
+                    class="user-avatar"
+                    data-user-avatar
+                >
+                    CP
+                </div>
+
+                <div class="user-info">
+
+                    <strong data-user-name>
+                        CareerPilot User
+                    </strong>
+
+                    <span data-user-email>
+                        user@example.com
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             DASHBOARD
+        ================================================== -->
+
+        <section
+            id="dashboard"
+            class="page-section active"
+        >
+
+
+            <div class="dashboard-hero">
+
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        YOUR AI CAREER COPILOT
+                    </span>
+
+                    <h2>
+                        Build the career
+                        you deserve,
+                        <span id="welcomeName">
+                            today
+                        </span>.
+                    </h2>
+
+                    <p>
+                        Analyze your resume, create ATS-friendly
+                        resumes, match jobs and prepare for
+                        interviews — all from one intelligent
+                        career platform.
+                    </p>
+
+
+                    <div class="hero-actions">
+
+                        <button
+                            class="primary-btn"
+                            data-page-link="resumeBuilder"
+                        >
+                            ✨ Build ATS Resume
+                        </button>
+
+                        <button
+                            class="secondary-btn"
+                            data-page-link="resumeAnalyzer"
+                        >
+                            📄 Analyze Resume
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-visual">
+
+                    <div class="hero-orbit">
+
+                        <div class="hero-core">
+                            🤖
+                        </div>
+
+                        <div class="hero-orbit-icon icon-one">
+                            📄
+                        </div>
+
+                        <div class="hero-orbit-icon icon-two">
+                            🎯
+                        </div>
+
+                        <div class="hero-orbit-icon icon-three">
+                            💼
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stats">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        ✨
+                    </div>
+
+                    <div>
+
+                        <span>
+                            AI Career Tools
+                        </span>
+
+                        <strong>
+                            5+ tools
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        📄
+                    </div>
+
+                    <div>
+
+                        <span>
+                            ATS Ready
+                        </span>
+
+                        <strong>
+                            Optimized
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        🎯
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Job Matching
+                        </span>
+
+                        <strong>
+                            AI Powered
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        🎤
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Interview Prep
+                        </span>
+
+                        <strong>
+                            AI Coach
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        CAREER TOOLS
+                    </span>
+
+                    <h2>
+                        Everything you need
+                    </h2>
+
+                    <p>
+                        Powerful AI tools to move your career forward.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+
+                <div
+                    class="feature-card"
+                    data-page-link="careerAI"
+                >
+
+                    <div class="feature-icon purple">
+                        🤖
+                    </div>
+
+                    <span class="feature-tag">
+                        AI ASSISTANT
+                    </span>
+
+                    <h3>
+                        Career AI
+                    </h3>
+
+                    <p>
+                        Ask career questions and get personalized
+                        AI-powered guidance.
+                    </p>
+
+                    <span class="feature-link">
+                        Start chatting →
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="feature-card"
+                    data-page-link="resumeAnalyzer"
+                >
+
+                    <div class="feature-icon blue">
+                        📄
+                    </div>
+
+                    <span class="feature-tag">
+                        RESUME ANALYSIS
+                    </span>
+
+                    <h3>
+                        Resume Analyzer
+                    </h3>
+
+                    <p>
+                        Discover your resume score, ATS score,
+                        weaknesses and missing skills.
+                    </p>
+
+                    <span class="feature-link">
+                        Analyze resume →
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="feature-card featured-feature"
+                    data-page-link="resumeBuilder"
+                >
+
+                    <div class="feature-icon green">
+                        ✨
+                    </div>
+
+                    <span class="feature-tag">
+                        NEW
+                    </span>
+
+                    <h3>
+                        ATS Resume Builder
+                    </h3>
+
+                    <p>
+                        Create a professional ATS-friendly resume
+                        with a live preview and AI optimization.
+                    </p>
+
+                    <span class="feature-link">
+                        Create resume →
+                    </span>
+
+                    <div class="feature-card-glow"></div>
+
+                </div>
+
+
+                <div
+                    class="feature-card"
+                    data-page-link="jobMatcher"
+                >
+
+                    <div class="feature-icon orange">
+                        🎯
+                    </div>
+
+                    <span class="feature-tag">
+                        JOB MATCHING
+                    </span>
+
+                    <h3>
+                        Job Matcher
+                    </h3>
+
+                    <p>
+                        Compare your resume with a job description
+                        and identify your match level.
+                    </p>
+
+                    <span class="feature-link">
+                        Match a job →
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="feature-card"
+                    data-page-link="interviewCoach"
+                >
+
+                    <div class="feature-icon blue">
+                        🎤
+                    </div>
+
+                    <span class="feature-tag">
+                        INTERVIEW
+                    </span>
+
+                    <h3>
+                        Interview Coach
+                    </h3>
+
+                    <p>
+                        Prepare for technical, HR and behavioral
+                        interviews.
+                    </p>
+
+                    <span class="feature-link">
+                        Practice →
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="section-heading compact-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        QUICK ACTIONS
+                    </span>
+
+                    <h2>
+                        Get started
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+                <button
+                    class="quick-action"
+                    data-page-link="resumeBuilder"
+                >
+                    <span>✨</span>
+                    Build ATS Resume
+                </button>
+
+                <button
+                    class="quick-action"
+                    data-page-link="resumeAnalyzer"
+                >
+                    <span>📄</span>
+                    Analyze Resume
+                </button>
+
+                <button
+                    class="quick-action"
+                    data-page-link="jobMatcher"
+                >
+                    <span>🎯</span>
+                    Match Job
+                </button>
+
+                <button
+                    class="quick-action"
+                    data-page-link="careerAI"
+                >
+                    <span>🤖</span>
+                    Ask Career AI
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CAREER AI
+        ================================================== -->
+
+        <section
+            id="careerAI"
+            class="page-section"
+        >
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        AI CAREER ASSISTANT
+                    </span>
+
+                    <h2>
+                        Career AI
+                    </h2>
+
+                    <p>
+                        Ask anything about your career.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="chat-container">
+
+
+                <div
+                    id="chatMessages"
+                    class="chat-messages"
+                >
+
+                    <div class="chat-message">
+
+                        <div class="chat-avatar">
+                            AI
+                        </div>
+
+                        <div class="chat-bubble">
+
+                            <strong>
+                                CareerPilot AI
+                            </strong>
+
+                            <p>
+                                Hi! I'm your CareerPilot AI.
+                                Ask me about resumes, jobs,
+                                interviews, skills or career planning.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chat-suggestions">
+
+                    <button class="suggestion-btn">
+                        How can I improve my resume?
+                    </button>
+
+                    <button class="suggestion-btn">
+                        What skills should I learn?
+                    </button>
+
+                    <button class="suggestion-btn">
+                        How do I prepare for interviews?
+                    </button>
+
+                    <button class="suggestion-btn">
+                        Which job role suits me?
+                    </button>
+
+                </div>
+
+
+                <div class="chat-input-area">
+
+                    <textarea
+                        id="chatInput"
+                        placeholder="Ask CareerPilot AI anything..."
+                        rows="1"
+                    ></textarea>
+
+
+                    <button
+                        id="sendChatBtn"
+                        class="primary-btn"
+                    >
+                        Send
+                        ➤
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RESUME ANALYZER
+        ================================================== -->
+
+        <section
+            id="resumeAnalyzer"
+            class="page-section"
+        >
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        AI RESUME ANALYSIS
+                    </span>
+
+                    <h2>
+                        Resume Analyzer
+                    </h2>
+
+                    <p>
+                        Understand how strong your resume really is.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="resume-analyzer-hero">
+
+                <div>
+
+                    <span class="eyebrow">
+                        ATS + AI
+                    </span>
+
+                    <h3>
+                        Get a complete resume health check.
+                    </h3>
+
+                    <p>
+                        CareerPilot AI analyzes your resume for
+                        ATS compatibility, strengths, weaknesses,
+                        missing skills and suitable roles.
+                    </p>
+
+                </div>
+
+
+                <div class="analysis-benefits">
+
+                    <span>📊 Resume Score</span>
+
+                    <span>🤖 ATS Score</span>
+
+                    <span>💡 Recommendations</span>
+
+                    <span>🎯 Target Roles</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+
+                <div class="upload-header">
+
+                    <div class="feature-icon blue">
+                        📄
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Upload your resume
+                        </h3>
+
+                        <p>
+                            PDF or supported resume document.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="resumeUploadArea"
+                    class="upload-area"
+                >
+
+                    <div class="upload-icon">
+                        📤
+                    </div>
+
+                    <h3>
+                        Drop your resume here
+                    </h3>
+
+                    <p>
+                        or click to browse files
+                    </p>
+
+                    <span>
+                        Maximum supported resume size
+                    </span>
+
+                </div>
+
+
+                <input
+                    type="file"
+                    id="resumeFile"
+                    accept=".pdf,.doc,.docx"
+                    hidden
+                >
+
+
+                <button
+                    id="analyzeResumeBtn"
+                    class="primary-btn full-btn"
+                    style="margin-top:16px;"
+                >
+                    Analyze Resume
+                </button>
+
+            </div>
+
+
+            <div
+                id="resumeAnalysisResults"
+                class="results-container"
+            >
+
+                <div class="empty-results">
+
+                    <div class="empty-icon">
+                        ✨
+                    </div>
+
+                    <h3>
+                        Your AI analysis will appear here
+                    </h3>
+
+                    <p>
+                        Upload your resume and click
+                        Analyze Resume to get started.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ATS RESUME BUILDER
+        ================================================== -->
+
+        <section
+            id="resumeBuilder"
+            class="page-section"
+        >
+
+
+            <!-- BUILDER HERO -->
+
+            <div class="builder-hero">
+
+
+                <div class="builder-hero-content">
+
+                    <span class="builder-ai-badge">
+                        ✨ AI POWERED ATS BUILDER
+                    </span>
+
+                    <h2>
+                        Build a resume that gets noticed.
+                    </h2>
+
+                    <p>
+                        Create a clean, professional and
+                        ATS-friendly resume designed to pass
+                        applicant tracking systems and impress recruiters.
+                    </p>
+
+
+                    <div class="builder-features">
+
+                        <span>
+                            ✓ ATS Optimized
+                        </span>
+
+                        <span>
+                            ✓ Recruiter Friendly
+                        </span>
+
+                        <span>
+                            ✓ AI Enhanced
+                        </span>
+
+                        <span>
+                            ✓ Live Preview
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="builder-hero-visual">
+
+                    <div class="mini-resume">
+
+                        <div class="mini-resume-line large"></div>
+
+                        <div class="mini-resume-line medium"></div>
+
+                        <div class="mini-resume-divider"></div>
+
+                        <div class="mini-resume-line"></div>
+
+                        <div class="mini-resume-line short"></div>
+
+                        <div class="mini-resume-line"></div>
+
+                        <div class="mini-resume-divider"></div>
+
+                        <div class="mini-resume-line"></div>
+
+                        <div class="mini-resume-line short"></div>
+
+                        <div class="mini-resume-line"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUILDER LAYOUT -->
+
+            <div class="resume-builder-layout">
+
+
+                <!-- =================================================
+                     FORM
+                ================================================== -->
+
+                <div class="resume-builder-form">
+
+
+                    <!-- PERSONAL INFORMATION -->
+
+                    <div class="builder-card">
+
+                        <div class="builder-card-header">
+
+                            <div class="builder-step">
+                                01
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Personal Information
+                                </h3>
+
+                                <p>
+                                    Add the details recruiters need.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="builder-form-grid">
+
+
+                            <div class="form-group">
+
+                                <label for="resumeFullName">
+                                    Full Name *
+                                </label>
+
+                                <input
+                                    id="resumeFullName"
+                                    type="text"
+                                    placeholder="John Doe"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="resumeJobTitle">
+                                    Professional Title
+                                </label>
+
+                                <input
+                                    id="resumeJobTitle"
+                                    type="text"
+                                    placeholder="Frontend Developer"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="resumeEmail">
+                                    Email *
+                                </label>
+
+                                <input
+                                    id="resumeEmail"
+                                    type="email"
+                                    placeholder="john@example.com"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="resumePhone">
+                                    Phone
+                                </label>
+
+                                <input
+                                    id="resumePhone"
+                                    type="tel"
+                                    placeholder="+91 9876543210"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="resumeLocation">
+                                    Location
+                                </label>
+
+                                <input
+                                    id="resumeLocation"
+                                    type="text"
+                                    placeholder="Kerala, India"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="resumeLinkedIn">
+                                    LinkedIn
+                                </label>
+
+                                <input
+                                    id="resumeLinkedIn"
+                                    type="text"
+                                    placeholder="linkedin.com/in/username"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="resumePortfolio">
+                                    Portfolio / GitHub
+                                </label>
+
+                                <input
+                                    id="resumePortfolio"
+                                    type="text"
+                                    placeholder="github.com/username"
+                                >
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROFESSIONAL SUMMARY -->
+
+                    <div class="builder-card">
+
+                        <div class="builder-card-header">
+
+                            <div class="builder-step">
+                                02
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Professional Summary
+                                </h3>
+
+                                <p>
+                                    Tell recruiters who you are.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="resumeSummary">
+                                Summary
+                            </label>
+
+                            <textarea
+                                id="resumeSummary"
+                                rows="6"
+                                placeholder="Write a concise professional summary..."
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SKILLS -->
+
+                    <div class="builder-card">
+
+                        <div class="builder-card-header">
+
+                            <div class="builder-step">
+                                03
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Skills
+                                </h3>
+
+                                <p>
+                                    Add relevant technical and professional skills.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="resumeSkills">
+                                Skills
+                            </label>
+
+                            <textarea
+                                id="resumeSkills"
+                                rows="5"
+                                placeholder="HTML, CSS, JavaScript, React, Node.js, SQL..."
+                            ></textarea>
+
+                            <span class="input-help">
+                                Separate skills with commas.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EXPERIENCE -->
+
+                    <div class="builder-card">
+
+                        <div class="builder-card-header">
+
+                            <div class="builder-step">
+                                04
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Work Experience
+                                </h3>
+
+                                <p>
+                                    Add your professional experience.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="experienceList"
+                            class="builder-repeatable-list"
+                        >
+
+
+                            <div
+                                class="builder-repeatable-item"
+                                data-experience-item
+                            >
+
+                                <div class="builder-form-grid">
+
+
+                                    <div class="form-group">
+
+                                        <label>
+                                            Job Title
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="experience-title"
+                                            placeholder="Frontend Developer"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label>
+                                            Company
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="experience-company"
+                                            placeholder="Company Name"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label>
+                                            Start Date
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="experience-start"
+                                            placeholder="Jan 2024"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label>
+                                            End Date
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="experience-end"
+                                            placeholder="Present"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group full-width">
+
+                                        <label>
+                                            Responsibilities & Achievements
+                                        </label>
+
+                                        <textarea
+                                            class="experience-description"
+                                            rows="5"
+                                            placeholder="Describe your responsibilities, achievements and measurable results..."
+                                        ></textarea>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            id="addExperienceBtn"
+                            class="outline-btn"
+                        >
+                            + Add Experience
+                        </button>
+
+                    </div>
+
+
+                    <!-- EDUCATION -->
+
+                    <div class="builder-card">
+
+                        <div class="builder-card-header">
+
+                            <div class="builder-step">
+                                05
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Education
+                                </h3>
+
+                                <p>
+                                    Add your academic qualifications.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="educationList"
+                            class="builder-repeatable-list"
+                        >
+
+
+                            <div
+                                class="builder-repeatable-item"
+                                data-education-item
+                            >
+
+                                <div class="builder-form-grid">
+
+
+                                    <div class="form-group">
+
+                                        <label>
+                                            Degree
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="education-degree"
+                                            placeholder="Bachelor of Business Administration"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label>
+                                            Institution
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="education-institution"
+                                            placeholder="University / College"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label>
+                                            Start Year
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="education-start"
+                                            placeholder="2023"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label>
+                                            End Year
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="education-end"
+                                            placeholder="2026"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group full-width">
+
+                                        <label>
+                                            Details
+                                        </label>
+
+                                        <textarea
+                                            class="education-details"
+                                            rows="3"
+                                            placeholder="Relevant coursework, achievements, GPA, etc."
+                                        ></textarea>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            id="addEducationBtn"
+                            class="outline-btn"
+                        >
+                            + Add Education
+                        </button>
+
+                    </div>
+
+
+                    <!-- PROJECTS -->
+
+                    <div class="builder-card">
+
+                        <div class="builder-card-header">
+
+                            <div class="builder-step">
+                                06
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Projects
+                                </h3>
+
+                                <p>
+                                    Showcase practical work and achievements.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="projectsList"
+                            class="builder-repeatable-list"
+                        >
+
+
+                            <div
+                                class="builder-repeatable-item"
+                                data-project-item
+                            >
+
+                                <div class="builder-form-grid">
+
+
+                                    <div class="form-group">
+
+                                        <label>
+                                            Project Name
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="project-name"
+                                            placeholder="CareerPilot AI"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label>
+                                            Technologies
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="project-technologies"
+                                            placeholder="HTML, CSS, JavaScript, Node.js"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label>
+                                            Project Link
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="project-link"
+                                            placeholder="https://github.com/..."
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group full-width">
+
+                                        <label>
+                                            Description
+                                        </label>
+
+                                        <textarea
+                                            class="project-description"
+                                            rows="4"
+                                            placeholder="Describe what you built and the impact of the project..."
+                                        ></textarea>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            id="addProjectBtn"
+                            class="outline-btn"
+                        >
+                            + Add Project
+                        </button>
+
+                    </div>
+
+
+                    <!-- CERTIFICATIONS -->
+
+                    <div class="builder-card">
+
+                        <div class="builder-card-header">
+
+                            <div class="builder-step">
+                                07
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Certifications
+                                </h3>
+
+                                <p>
+                                    Add relevant certifications and courses.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="resumeCertifications">
+                                Certifications
+                            </label>
+
+                            <textarea
+                                id="resumeCertifications"
+                                rows="4"
+                                placeholder="Certification — Issuing Organization — Year"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AI OPTIMIZATION -->
+
+                    <div class="builder-card">
+
+                        <div class="builder-card-header">
+
+                            <div class="builder-step ai-step">
+                                AI
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    AI Resume Optimization
+                                </h3>
+
+                                <p>
+                                    Let CareerPilot AI improve your resume.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="ai-options">
+
+
+                            <label class="ai-option">
+
+                                <input
+                                    type="checkbox"
+                                    id="aiImproveSummary"
+                                    checked
+                                >
+
+                                <span>
+
+                                    <strong>
+                                        Improve Professional Summary
+                                    </strong>
+
+                                    <small>
+                                        Make your summary concise and recruiter-friendly.
+                                    </small>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="ai-option">
+
+                                <input
+                                    type="checkbox"
+                                    id="aiOptimizeSkills"
+                                    checked
+                                >
+
+                                <span>
+
+                                    <strong>
+                                        Optimize Skills
+                                    </strong>
+
+                                    <small>
+                                        Improve keyword relevance for ATS systems.
+                                    </small>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="ai-option">
+
+                                <input
+                                    type="checkbox"
+                                    id="aiImproveExperience"
+                                    checked
+                                >
+
+                                <span>
+
+                                    <strong>
+                                        Improve Experience
+                                    </strong>
+
+                                    <small>
+                                        Convert responsibilities into achievement-focused bullet points.
+                                    </small>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="ai-option">
+
+                                <input
+                                    type="checkbox"
+                                    id="aiATSOptimize"
+                                    checked
+                                >
+
+                                <span>
+
+                                    <strong>
+                                        ATS Optimization
+                                    </strong>
+
+                                    <small>
+                                        Improve structure and keyword compatibility.
+                                    </small>
+
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            id="generateResumeBtn"
+                            class="primary-btn full-btn builder-generate-btn"
+                        >
+                            ✨ Generate ATS Resume
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="builderResult"
+                        class="builder-result"
+                    ></div>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     LIVE PREVIEW
+                ================================================== -->
+
+                <div class="resume-builder-preview">
+
+                    <div class="preview-sticky">
+
+
+                        <div class="preview-header">
+
+                            <div>
+
+                                <span class="eyebrow">
+                                    LIVE PREVIEW
+                                </span>
+
+                                <h3>
+                                    Your Resume
+                                </h3>
+
+                            </div>
+
+
+                            <div class="preview-actions">
+
+                                <button
+                                    type="button"
+                                    id="printResumeBtn"
+                                    class="icon-btn"
+                                    title="Print resume"
+                                >
+                                    🖨️
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    id="clearResumeBtn"
+                                    class="icon-btn"
+                                    title="Clear resume"
+                                >
+                                    🗑️
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="resumePreview"
+                            class="resume-preview"
+                        >
+
+
+                            <div class="preview-empty">
+
+                                <div class="preview-empty-icon">
+                                    📄
+                                </div>
+
+                                <h3>
+                                    Your resume preview
+                                </h3>
+
+                                <p>
+                                    Fill in your information
+                                    and your ATS-friendly resume
+                                    will appear here automatically.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             JOB MATCHER
+        ================================================== -->
+
+        <section
+            id="jobMatcher"
+            class="page-section"
+        >
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        JOB MATCHING
+                    </span>
+
+                    <h2>
+                        Job Matcher
+                    </h2>
+
+                    <p>
+                        Find out how well your resume matches a job.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="matcher-layout">
+
+
+                <div class="card">
+
+
+                    <div class="upload-header">
+
+                        <div class="feature-icon green">
+                            📄
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Upload your resume
+                            </h3>
+
+                            <p>
+                                We'll compare it with the job description.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="matcherUploadArea"
+                        class="upload-area compact"
+                    >
+
+                        <div class="upload-icon">
+                            📤
+                        </div>
+
+                        <h3>
+                            Upload resume
+                        </h3>
+
+                        <p>
+                            Click to choose a file
+                        </p>
+
+                    </div>
+
+
+                    <input
+                        type="file"
+                        id="matcherResumeFile"
+                        accept=".pdf,.doc,.docx"
+                        hidden
+                    >
+
+                </div>
+
+
+                <div class="card">
+
+
+                    <div class="upload-header">
+
+                        <div class="feature-icon orange">
+                            🎯
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Job Description
+                            </h3>
+
+                            <p>
+                                Paste the job description below.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <textarea
+                        id="jobDescription"
+                        class="job-description"
+                        placeholder="Paste the complete job description here..."
+                    ></textarea>
+
+
+                    <div class="character-count">
+
+                        <span id="characterCount">
+                            0 characters
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        id="matchJobBtn"
+                        class="primary-btn full-btn"
+                    >
+                        🎯 Match My Resume
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="jobMatchResults"
+                class="results-container"
+            >
+
+                <div class="empty-results">
+
+                    <div class="empty-icon">
+                        🎯
+                    </div>
+
+                    <h3>
+                        Your job match will appear here
+                    </h3>
+
+                    <p>
+                        Upload your resume and paste
+                        a job description to begin.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             INTERVIEW COACH
+        ================================================== -->
+
+        <section
+            id="interviewCoach"
+            class="page-section"
+        >
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        INTERVIEW PREPARATION
+                    </span>
+
+                    <h2>
+                        Interview Coach
+                    </h2>
+
+                    <p>
+                        Prepare for your next interview.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="interview-grid">
+
+
+                <div class="interview-card">
+
+                    <div class="feature-icon purple">
+                        💼
+                    </div>
+
+                    <h3>
+                        HR Interview
+                    </h3>
+
+                    <p>
+                        Practice common HR questions and
+                        professional answers.
+                    </p>
+
+                    <button
+                        class="secondary-btn"
+                        data-interview="HR Interview"
+                    >
+                        Practice
+                    </button>
+
+                </div>
+
+
+                <div class="interview-card">
+
+                    <div class="feature-icon blue">
+                        💻
+                    </div>
+
+                    <h3>
+                        Technical Interview
+                    </h3>
+
+                    <p>
+                        Prepare for questions related to
+                        your technical skills.
+                    </p>
+
+                    <button
+                        class="secondary-btn"
+                        data-interview="Technical Interview"
+                    >
+                        Practice
+                    </button>
+
+                </div>
+
+
+                <div class="interview-card">
+
+                    <div class="feature-icon green">
+                        🧠
+                    </div>
+
+                    <h3>
+                        Behavioral Interview
+                    </h3>
+
+                    <p>
+                        Learn how to answer behavioral
+                        and situational questions.
+                    </p>
+
+                    <button
+                        class="secondary-btn"
+                        data-interview="Behavioral Interview"
+                    >
+                        Practice
+                    </button>
+
+                </div>
+
+
+                <div class="interview-card">
+
+                    <div class="feature-icon orange">
+                        🎯
+                    </div>
+
+                    <h3>
+                        Mock Interview
+                    </h3>
+
+                    <p>
+                        Simulate a complete interview
+                        experience with AI.
+                    </p>
+
+                    <button
+                        class="secondary-btn"
+                        data-interview="Mock Interview"
+                    >
+                        Start Mock
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="interview-prompt-card">
+
+                <div>
+
+                    <h3>
+                        Want personalized interview practice?
+                    </h3>
+
+                    <p>
+                        Tell CareerPilot AI about the role
+                        you're applying for.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-btn"
+                    data-page-link="careerAI"
+                >
+                    Ask Career AI →
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
