@@ -3,7 +3,7 @@
    PART 3B
 ========================================================= */
 
-const API_BASE = "https://resumeai-klxq.onrender.com/";
+const API_BASE = "https://resumeai-klxq.onrender.com";
 
 
 /* =========================================================
