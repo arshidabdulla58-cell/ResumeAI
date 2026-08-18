@@ -3,7 +3,7 @@
    PART 3B
 ========================================================= */
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = "https://resumeai-klxq.onrender.com/";
 
 
 /* =========================================================
